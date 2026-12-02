@@ -1,3 +1,12 @@
-Before installing or changing any of these files you would need to follow Dr Ricky's CSC 3050 · Lab 3A student sheet guide. reason why you need this would be because of node.js node module files being too large to upload onto git.
-once you do just transfer the files over one by one some files may be renamed for our convivence but it should be easy to tell which and which are not needed.
-Also include npm install react-router-dom for the client folder to be able to use some newer features
+## SETUP
+- npm install in project folder.
+- in server directory, run npm install. 
+- in server directory, create  reset.js
+- in server directory, create seed.js with movie records.
+- in server directory, run node server.js 
+- in a second terminal, go to project folder and npm run dev. 
+
+## Database Rational
+Moviepedia uses SQLite to store movie information. The data has one table, movies, and it stores the movie's ID, name, image url, genres, release year, and star rating. Relational databases allow information to be structures consistently and primary keys makes sure every movie has a unqiue identifier. Also NOT NULL makes sure that important information can't be empty.
+
+I had to store genres as text rather than having a whole other genres table. As the site is now, it's easier to maintain because of how few genres and movies we have listed so far. In the future, because I want to add more movies with a web scraper, I'd like to make a separate table to get more genre-specific information more conventiently and also allow for more flexibility. 
