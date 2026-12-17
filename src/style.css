@@ -115,6 +115,86 @@
     color: white;
 }
 
+.movie-details {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.movie-details-content {
+  display: flex;
+    gap: 35px;
+    margin-top: 25px;
+    align-items: flex-start;
+}
+
+.movie-details-poster {
+    flex: 0 0 300px;
+}
+
+.movie-details-poster img {
+    width: 100%;
+    border-radius: 10px;
+    display: block;
+}
+
+.movie-details-info {
+    flex: 1;
+}
+
+.movie-details-info h1 {
+    margin-top: 0;
+    font-size: 2rem;
+}
+
+.movie-details-info h2 {
+    margin-bottom: 8px;
+}
+
+.movie-metadata {
+    margin-top: 25px;
+}
+
+.movie-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 18px;
+    background: #333;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.movie-link:hover {
+    background: #555;
+}
+
+@media (max-width: 650px) {
+    .movie-details-content {
+        flex-direction: column;
+  }
+
+.movie-details-poster {
+    flex: none;
+    width: 100%;
+    max-width: 250px;
+}
+}
+
+.genre-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.genre-filter select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
 @media (min-width: 768px) {
     .cards {
         grid-template-columns: repeat(3, minmax(0, 1fr));

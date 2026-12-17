@@ -11,5 +11,6 @@ CREATE TABLE movies (
     URL TEXT NOT NULL,
     Director TEXT NOT NULL,
     Distributor TEXT NOT NULL,
-    Genres TEXT NOT NULL
+    Genres TEXT NOT NULL,
+    FullSyn TEXT NOT NULL
 );
