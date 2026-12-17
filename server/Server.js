@@ -9,10 +9,10 @@ app.use(express.json());
 app.get("/api/Movies", (req, res) => {
     const movies = rows("SELECT * FROM movies");
 
-    // Convert synops back into JavaScript arrays
+    // Decode the serialized synopsis.
     const formattedMovies = movies.map(movie => ({
         ...movie,
-        synops: JSON.parse(movie.synops)
+        synops: JSON.parse(movie.Syn)
     }));
     res.status(200).json(formattedMovies);
 });
@@ -32,7 +32,7 @@ app.get("/api/Movies/:id", (req, res) => {
     }
     res.status(200).json({
         ...movie,
-        synops: JSON.parse(movie.synops)
+        synops: JSON.parse(movie.Syn)
     });
 });
 // POST: Add a new movie

@@ -923,6 +923,6 @@ for (const movie of movieList) {
 }
 
 console.log("Successfully added 100 movies!");
-console.log(rows("SELECT Ranking, name FROM movies"));
+console.log(rows("SELECT Ranking, Title FROM movies"));
 
 db.close();

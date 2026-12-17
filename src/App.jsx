@@ -14,7 +14,7 @@ function Home({ query, setQuery }) {
   }, []);
 
   const filtered = allMovies.filter((m) =>
-    m.name.toLowerCase().includes(query.trim().toLowerCase())
+    m.Title.toLowerCase().includes(query.trim().toLowerCase())
   );
 
   return (
