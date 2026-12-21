@@ -1,6 +1,6 @@
-
-import express from "express";
 import { rows, run } from "./db.js";
+import db from './db.js';
+import express from "express";
 
 const app = express();
 app.use(express.json());
@@ -9,22 +9,19 @@ app.use(express.json());
 app.get("/api/Movies", (req, res) => {
     const movies = rows("SELECT * FROM movies");
 
-    // Convert genres back into JavaScript arrays
+    // Decode the serialized synopsis.
     const formattedMovies = movies.map(movie => ({
         ...movie,
-        genres: JSON.parse(movie.genres)
+        synops: JSON.parse(movie.Syn)
     }));
-
     res.status(200).json(formattedMovies);
 });
-
 // GET: Retrieve one movie by ID
 app.get("/api/Movies/:id", (req, res) => {
     const movie = rows(
         "SELECT * FROM movies WHERE id = ?",
         Number(req.params.id)
     )[0];
-
     if (!movie) {
         return res.status(404).json({
             error: {
@@ -33,52 +30,50 @@ app.get("/api/Movies/:id", (req, res) => {
             }
         });
     }
-
     res.status(200).json({
         ...movie,
-        genres: JSON.parse(movie.genres)
+        synops: JSON.parse(movie.Syn)
     });
 });
-
 // POST: Add a new movie
 app.post("/api/Movies", (req, res) => {
-    const { name, image, genres, year, rating } = req.body;
+    const { Title, Score, Ranking, Pic, Syn } = req.body;
 
-    if (!name || !image || !Array.isArray(genres) ||
-        !Number.isInteger(year) || !rating) {
+    if (!title || !pic || !Array.isArray(synops) ||
+        !Number.isInteger(ranking) || !score) {
         return res.status(400).json({
             error: "Invalid movie information"
         });
     }
 
     const result = run(
-        `INSERT INTO movies (name, image, genres, year, rating)
+        `INSERT INTO movies (Title, Score, Ranking, Pic, Syn)
          VALUES (?, ?, ?, ?, ?)`,
-        name,
-        image,
-        JSON.stringify(genres),
-        year,
-        rating
+        title,
+        pic,
+        JSON.stringify(synops),
+        ranking,
+        score
     );
 
     res.status(201).json({
         id: Number(result.lastInsertRowid),
-        name,
-        image,
-        genres,
-        year,
-        rating
+        title,
+        pic,
+        synops,
+        ranking,
+        score
     });
 });
 
 // PUT: Update an existing movie
 app.put("/api/Movies/:id", (req, res) => {
-    const { name, image, genres, year, rating } = req.body;
+    const { Title, Score, Ranking, Pic, Syn } = req.body;
     const id = Number(req.params.id);
 
     if (!Number.isInteger(id) || id <= 0 ||
-        !name || !image || !Array.isArray(genres) ||
-        !Number.isInteger(year) || !rating) {
+        !title || !pic || !Array.isArray(synops) ||
+        !Number.isInteger(ranking) || !score) {
         return res.status(400).json({
             error: "Invalid movie information"
         });
@@ -86,14 +81,13 @@ app.put("/api/Movies/:id", (req, res) => {
 
     const result = run(
         `UPDATE movies
-         SET name = ?, image = ?, genres = ?, year = ?, rating = ?
-         WHERE id = ?`,
-        name,
-        image,
-        JSON.stringify(genres),
-        year,
-        rating,
-        id
+         SET Title=? Score=? Ranking=? Pic=? Syn=?
+         `,
+        title,
+        pic,
+        JSON.stringify(synops),
+        ranking,
+        score,
     );
 
     if (result.changes === 0) {
@@ -103,7 +97,7 @@ app.put("/api/Movies/:id", (req, res) => {
     }
 
     res.status(200).json({
-        id, name, image, genres, year, rating
+        id, title, pic, synops, ranking, score
     });
 });
 
